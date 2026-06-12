@@ -1,0 +1,94 @@
+{
+  "timestamp": "2026-06-12T09:11:19.189063",
+  "summary": {
+    "AC": 9,
+    "WA": 0,
+    "CE": 0,
+    "TLE": 0,
+    "FAILED": 0
+  },
+  "accuracy_pct": 100.0,
+  "results": [
+    {
+      "problem_id": "1500A",
+      "verdict": "AC",
+      "attempts": 1,
+      "time_seconds": 1.6,
+      "solution_code": "#include <iostream>\n#include <string>\nusing namespace std;\n\nint main() {\n    int t;\n    cin >> t;\n    for (int i = 0; i < t; i++) {\n        int n;\n        cin >> n;\n        string s;\n        cin >> s;\n        int ans = 0;\n        for (int j = 0; j < n - 1; j++) {\n            if (s[j] == 'R' && s[j + 1] == 'L') ans++;\n            if (s[j] == 'L' && s[j + 1] == 'R') ans++;\n        }\n        cout << ans << endl;\n    }\n    return 0;\n}",
+      "error_trace": "",
+      "run_results": []
+    },
+    {
+      "problem_id": "1504A",
+      "verdict": "AC",
+      "attempts": 1,
+      "time_seconds": 1.6,
+      "solution_code": "#include <iostream>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    int t;\n    cin >> t;\n    while(t--) {\n        int n;\n        cin >> n;\n        vector<int> a(n);\n        for(int i = 0; i < n; i++) {\n            cin >> a[i];\n        }\n        sort(a.begin(), a.end());\n        int ans = a[n-1] - a[0];\n        for(int i = 1; i < n-1; i++) {\n            if(a[i+1] - a[i-1] < ans) {\n                ans = a[i+1] - a[i-1];\n            }\n        }\n        cout << ans << endl;\n    }\n    return 0;\n}",
+      "error_trace": "",
+      "run_results": []
+    },
+    {
+      "problem_id": "1506B",
+      "verdict": "AC",
+      "attempts": 1,
+      "time_seconds": 2.3,
+      "solution_code": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    int t;\n    cin >> t;\n    while (t--) {\n        int n;\n        cin >> n;\n        vector<int> a(n);\n        for (int i = 0; i < n; i++) {\n            cin >> a[i];\n        }\n        int cnt = 0;\n        for (int i = 0; i < n; i++) {\n            if (a[i] % 2 != 0) {\n                cnt++;\n            }\n        }\n        if (cnt == 0 || cnt == n) {\n            cout << \"YES\" << endl;\n        } else {\n            cout << \"NO\" << endl;\n        }\n    }\n    return 0;\n}",
+      "error_trace": "",
+      "run_results": []
+    },
+    {
+      "problem_id": "1601A",
+      "verdict": "AC",
+      "attempts": 1,
+      "time_seconds": 1.1,
+      "solution_code": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int t;\n    cin >> t;\n    while(t--) {\n        int n, m;\n        cin >> n >> m;\n        if(n > m) {\n            cout << n << endl;\n        } else {\n            cout << m << endl;\n        }\n    }\n    return 0;\n}",
+      "error_trace": "",
+      "run_results": []
+    },
+    {
+      "problem_id": "1611C",
+      "verdict": "AC",
+      "attempts": 1,
+      "time_seconds": 2.4,
+      "solution_code": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    int t;\n    cin >> t;\n    while (t--) {\n        int n, k;\n        cin >> n >> k;\n        vector<int> a(n);\n        for (int i = 0; i < n; i++) {\n            cin >> a[i];\n        }\n        sort(a.begin(), a.end());\n        int ans = 0;\n        for (int i = 0; i < n; i++) {\n            if (lower_bound(a.begin(), a.end(), k - a[i]) - a.begin() > i) {\n                ans++;\n            }\n        }\n        cout << ans << \"\\n\";\n    }\n    return 0;\n}",
+      "error_trace": "",
+      "run_results": []
+    },
+    {
+      "problem_id": "1612C",
+      "verdict": "AC",
+      "attempts": 1,
+      "time_seconds": 2.9,
+      "solution_code": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    ios_base::sync_with_stdio(false);\n    cin.tie(nullptr);\n\n    int t;\n    cin >> t;\n\n    while (t--) {\n        int n, s;\n        cin >> n >> s;\n\n        vector<int> a(n);\n        for (auto& x : a) {\n            cin >> x;\n        }\n\n        sort(a.begin(), a.end());\n\n        vector<int> prefixSum(n + 1);\n        for (int i = 0; i < n; i++) {\n            prefixSum[i + 1] = prefixSum[i] + a[i];\n        }\n\n        int ans = 0;\n        for (int i = 0; i < n; i++) {\n            int target = s - a[i];\n            int idx = upper_bound(prefixSum.begin(), prefixSum.end(), target) - prefixSum.begin() - 1;\n\n            if (idx <= i) {\n                ans = max(ans, i + 1);\n            } else {\n                ans = max(ans, idx);\n            }\n        }\n\n        cout << ans << '\\n';\n    }\n\n    return 0;\n}",
+      "error_trace": "",
+      "run_results": []
+    },
+    {
+      "problem_id": "1700A",
+      "verdict": "AC",
+      "attempts": 1,
+      "time_seconds": 1.4,
+      "solution_code": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int t;\n    cin >> t;\n    while (t--) {\n        int n;\n        cin >> n;\n        if (n % 2 == 0) {\n            cout << n / 2 - 1 << \" \" << n / 2 + 1 << endl;\n        } else {\n            cout << n / 2 << \" \" << n / 2 + 1 << endl;\n        }\n    }\n    return 0;\n}",
+      "error_trace": "",
+      "run_results": []
+    },
+    {
+      "problem_id": "1701B",
+      "verdict": "AC",
+      "attempts": 1,
+      "time_seconds": 1.7,
+      "solution_code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n\nusing namespace std;\n\nint main() {\n    int t;\n    cin >> t;\n    while (t--) {\n        int n;\n        cin >> n;\n        vector<int> a(n);\n        for (int i = 0; i < n; i++) {\n            cin >> a[i];\n        }\n        sort(a.begin(), a.end());\n        int l = 0, r = n - 1, cnt = 0;\n        while (l <= r) {\n            if (l == r) {\n                cnt++;\n                break;\n            }\n            if (a[l] + a[r] <= 4) {\n                l++;\n            } else {\n                r--;\n            }\n            cnt++;\n        }\n        cout << cnt << endl;\n    }\n    return 0;\n}",
+      "error_trace": "",
+      "run_results": []
+    },
+    {
+      "problem_id": "1703B",
+      "verdict": "AC",
+      "attempts": 1,
+      "time_seconds": 2.4,
+      "solution_code": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    ios_base::sync_with_stdio(false);\n    cin.tie(nullptr);\n\n    int t;\n    cin >> t;\n\n    while (t--) {\n        int n;\n        cin >> n;\n\n        vector<int> ans(n);\n        for (int i = 0; i < n; i++) {\n            int a;\n            cin >> a;\n\n            ans[i] = (a + i) % n;\n        }\n\n        for (int i = 0; i < n; i++) {\n            cout << ans[i] + 1 << \" \";\n        }\n\n        cout << \"\\n\";\n    }\n\n    return 0;\n}",
+      "error_trace": "",
+      "run_results": []
+    }
+  ]
+}
